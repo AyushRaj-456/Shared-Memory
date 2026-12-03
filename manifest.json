@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "Shared Memory AI - Work with 3 AIs at once",
+  "short_name": "Shared Memory AI",
+  "version": "1.0.0",
+  "description": "One shared memory across Claude, ChatGPT and Gemini. Switch AIs without repeating yourself. Nothing is sent until you press Enter.",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "storage",
+    "tabGroups",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://gemini.google.com/*",
+    "https://www.perplexity.ai/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Shared Memory AI",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
+        "https://www.perplexity.ai/*"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "js": [
+        "src/shared/constants.js",
+        "src/shared/compact.js",
+        "src/content/adapters/claude.js",
+        "src/content/adapters/chatgpt.js",
+        "src/content/adapters/gemini.js",
+        "src/content/adapters/perplexity.js",
+        "src/content/toast.js",
+        "src/content/inject.js",
+        "src/content/capture.js",
+        "src/content/doctor.js",
+        "src/content/main.js"
+      ]
+    }
+  ]
+}
