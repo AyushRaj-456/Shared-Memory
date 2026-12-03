@@ -68,7 +68,7 @@ Requires **Chrome 114+** (for `chrome.tabGroups` and MV3 APIs).
    git clone https://github.com/AyushRaj-456/Shared-Memory.git
    ```
 2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select `dist/shared-memory-ai` (or the repository root folder).
+3. Click **Load unpacked** and select the repository root folder (or run `node scripts/package.js` and select `dist/shared-memory-ai`).
 4. Pin **Shared Memory AI** from the Chrome Extensions toolbar menu.
 
 ---
@@ -130,7 +130,6 @@ scripts/
   make-icons.js               # Node built-in fallback PNG generator
 tests/                        # Node built-in test runner (compact, log, validate)
 site/privacy.html             # Standalone static privacy policy page
-shared-memory-ai-docs/        # Architecture, PRD, handoff spec, QA matrix, decisions
 ```
 
 Run checks locally with Node.js (zero npm dependencies):

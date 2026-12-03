@@ -1,4 +1,15 @@
+# Build & release artifacts
+dist/
+*.zip
+
+# Internal build logs & prompt docs
+PROGRESS.md
+shared-memory-ai-docs/
+
+# OS, editor & tooling
 .DS_Store
 Thumbs.db
 *.log
 node_modules/
+.vscode/
+.idea/
